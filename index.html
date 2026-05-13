@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>puli lopez — portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#F6F5F2;--bg2:#EFEFEA;--border:#E2E0D8;
+  --text:#0F0F0F;--text2:#777;--text3:#BBBAB3;
+  --sans:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);}
+.sec{display:none;}.sec.on{display:block;}
+.logo-bold{font-weight:800;font-style:normal;font-family:var(--sans);}
+.logo-italic{font-weight:300;font-style:italic;font-family:var(--serif);}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:0.5px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:20;}
+.nav-logo{font-size:15px;line-height:1;color:var(--text);}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text2);cursor:pointer;text-decoration:none;transition:color 0.18s;}
+.nav-links a:hover,.nav-links a.on{color:var(--text);}
+.nav-burger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;}
+.nav-burger span{display:block;width:18px;height:1px;background:var(--text);}
+.nav-mobile-menu{display:none;flex-direction:column;background:var(--bg);border-bottom:0.5px solid var(--border);}
+.nav-mobile-menu.open{display:flex;}
+.nav-mobile-menu a{padding:12px 24px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text2);cursor:pointer;border-bottom:0.5px solid var(--border);}
+.nav-mobile-menu a.on,.nav-mobile-menu a:hover{color:var(--text);}
+
+/* HOME */
+.home{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 49px);}
+.home-l{position:relative;overflow:hidden;background:var(--bg2);border-right:0.5px solid var(--border);display:flex;align-items:flex-end;padding:24px;min-height:260px;}
+.home-l-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.img-ph{width:100px;height:100px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;}
+.img-ph span{font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.home-l-foot{position:relative;z-index:1;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);}
+.home-r{padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;}
+.hero-name{line-height:0.92;letter-spacing:-0.03em;}
+.hero-name .logo-bold{font-size:56px;}
+.hero-name .logo-italic{font-size:56px;}
+.home-r-bottom{border-top:0.5px solid var(--border);padding-top:24px;}
+.hcol-row{display:flex;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--border);cursor:pointer;}
+.hcol-row:hover .hcol-arrow{color:var(--text);}
+.hcol-n{font-size:8px;letter-spacing:0.14em;color:var(--text3);}
+.hcol-name{font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);}
+.hcol-arrow{font-size:10px;color:var(--text3);transition:color 0.15s;}
+
+/* OBRA */
+.obra-wrap{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 49px);}
+.obra-sidebar{border-right:0.5px solid var(--border);padding:0;display:flex;flex-direction:column;justify-content:space-between;}
+.os-header{padding:20px 20px 16px;border-bottom:0.5px solid var(--border);}
+.os-logo{font-size:13px;line-height:1;color:var(--text);}
+.os-sub{font-size:8px;color:var(--text3);letter-spacing:0.08em;margin-top:4px;}
+.disc-group{border-bottom:0.5px solid var(--border);}
+.disc-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;cursor:pointer;transition:background 0.15s;user-select:none;}
+.disc-header:hover,.disc-header.open{background:var(--bg2);}
+.disc-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text);}
+.disc-arrow{font-size:9px;color:var(--text3);transition:transform 0.2s;}
+.disc-header.open .disc-arrow{transform:rotate(90deg);}
+.disc-body{display:none;background:var(--bg);}
+.disc-header.open + .disc-body{display:block;}
+.disc-all{display:block;padding:10px 20px 6px;font-size:11px;color:var(--text2);cursor:pointer;transition:color 0.15s;}
+.disc-all:hover,.disc-all.on{color:var(--text);}
+.col-link{display:flex;align-items:center;justify-content:space-between;padding:7px 20px 7px 28px;cursor:pointer;font-size:11px;color:var(--text2);transition:color 0.15s;}
+.col-link:hover,.col-link.on{color:var(--text);}
+.col-link-count{font-size:8px;color:var(--text3);}
+.last-col-link{padding-bottom:12px;}
+.os-foot{padding:16px 20px;font-size:8px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;line-height:2;}
+.obra-filter-bar{display:none;overflow-x:auto;border-bottom:0.5px solid var(--border);padding:0 16px;white-space:nowrap;}
+.ofb-tab{display:inline-block;padding:12px 16px 10px;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text2);cursor:pointer;border-bottom:1.5px solid transparent;}
+.ofb-tab.on{color:var(--text);border-bottom-color:var(--text);}
+.obra-main{display:flex;flex-direction:column;}
+.obra-main-head{display:flex;align-items:baseline;justify-content:space-between;padding:20px 24px 16px;border-bottom:0.5px solid var(--border);}
+.omh-title{font-size:20px;font-weight:700;letter-spacing:-0.01em;text-transform:uppercase;color:var(--text);}
+.omh-count{font-size:9px;color:var(--text3);letter-spacing:0.1em;}
+.obra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.piece-card{background:var(--bg);cursor:pointer;transition:background 0.15s;}
+.piece-card:hover{background:var(--bg2);}
+.pc-img{aspect-ratio:3/4;background:var(--bg2);display:flex;align-items:center;justify-content:center;position:relative;}
+.piece-card:hover .pc-img{background:var(--border);}
+.pc-glyph{font-size:36px;font-weight:100;color:var(--border);}
+.pc-col-tag{position:absolute;bottom:8px;left:10px;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+.pc-info{padding:10px 12px 14px;}
+.pc-name{font-size:11px;color:var(--text);margin-bottom:3px;font-weight:400;}
+.pc-mat{font-size:9px;color:var(--text2);}
+.pc-yr{font-size:8px;color:var(--text3);margin-top:4px;}
+
+/* DETAIL */
+.detail-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 49px);}
+.detail-l{background:var(--bg2);border-right:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;}
+.detail-img-ph{width:160px;height:210px;background:var(--border);display:flex;align-items:center;justify-content:center;}
+.detail-img-ph span{font-size:44px;color:var(--bg2);}
+.detail-back{position:absolute;top:16px;left:16px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:color 0.15s;}
+.detail-back:hover{color:var(--text);}
+.detail-r{padding:36px;display:flex;flex-direction:column;gap:0;overflow-y:auto;}
+.detail-disc{font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.detail-name{font-size:28px;font-weight:700;letter-spacing:-0.01em;text-transform:uppercase;color:var(--text);line-height:1;margin-bottom:6px;}
+.detail-price{font-size:20px;font-weight:700;color:var(--text);margin-bottom:20px;letter-spacing:-0.01em;}
+.detail-desc{font-size:11px;color:var(--text2);line-height:1.9;margin-bottom:20px;max-width:340px;}
+.detail-rows{display:flex;flex-direction:column;margin-bottom:24px;}
+.dr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--border);}
+.dk{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);}
+.dv{font-size:10px;color:var(--text2);}
+.detail-cta{display:inline-block;padding:12px 20px;border:0.5px solid var(--text);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text);cursor:pointer;transition:all 0.15s;background:transparent;font-family:var(--sans);}
+.detail-cta:hover{background:var(--text);color:var(--bg);}
+
+/* PROYECTOS */
+.proyectos-header{padding:32px 32px 0;}
+.proy-h{font-size:28px;font-weight:700;letter-spacing:-0.01em;text-transform:uppercase;color:var(--text);margin-bottom:4px;}
+.proy-sub{font-size:9px;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;}
+.proy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:24px;}
+.proy-card{background:var(--bg);cursor:pointer;transition:background 0.15s;}
+.proy-card:hover{background:var(--bg2);}
+.proy-img{aspect-ratio:16/9;background:var(--bg2);display:flex;align-items:center;justify-content:center;position:relative;}
+.proy-card:hover .proy-img{background:var(--border);}
+.proy-glyph{font-size:28px;font-weight:100;color:var(--border);}
+.proy-year-tag{position:absolute;top:10px;left:12px;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+.proy-info{padding:16px 18px 20px;}
+.proy-cat{font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.proy-name{font-size:14px;font-weight:600;color:var(--text);letter-spacing:0.01em;margin-bottom:5px;text-transform:uppercase;}
+.proy-desc{font-size:10px;color:var(--text2);line-height:1.7;}
+
+/* SOBRE */
+.sobre{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 49px);}
+.sobre-l{padding:48px 36px;border-right:0.5px solid var(--border);}
+.sobre-r{padding:48px 36px;background:var(--bg2);}
+.s-eyebrow{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;}
+.s-bigname{line-height:0.92;letter-spacing:-0.02em;margin-bottom:28px;}
+.s-bigname .logo-bold{font-size:40px;}
+.s-bigname .logo-italic{font-size:40px;}
+.s-p{font-size:11px;color:var(--text2);line-height:1.9;margin-bottom:8px;}
+.s-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--border);}
+.s-k{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);}
+.s-v{font-size:10px;color:var(--text2);}
+
+/* CONTACTO */
+.contacto{padding:56px 36px;}
+.c-bigname{line-height:0.92;letter-spacing:-0.03em;margin-bottom:48px;}
+.c-bigname .logo-bold{font-size:52px;}
+.c-bigname .logo-italic{font-size:52px;}
+.c-rows{max-width:360px;}
+.c-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:0.5px solid var(--border);cursor:pointer;}
+.c-row:hover .c-arr{color:var(--text);}
+.c-lbl{font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text3);}
+.c-val{font-size:11px;color:var(--text2);}
+.c-arr{font-size:10px;color:var(--text3);transition:color 0.15s;}
+
+/* ── MOBILE ≤640px ── */
+@media(max-width:640px){
+  .nav{padding:14px 20px;}
+  .nav-logo{font-size:14px;}
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+
+  .home{grid-template-columns:1fr;min-height:auto;}
+  .home-l{min-height:220px;border-right:none;border-bottom:0.5px solid var(--border);}
+  .home-r{padding:24px 20px;gap:24px;}
+  .hero-name .logo-bold,.hero-name .logo-italic{font-size:40px;}
+
+  .obra-wrap{grid-template-columns:1fr;min-height:auto;}
+  .obra-sidebar{display:none;}
+  .obra-filter-bar{display:block;}
+  .obra-main-head{padding:14px 16px 12px;}
+  .omh-title{font-size:16px;}
+  .obra-grid{grid-template-columns:repeat(2,1fr);}
+
+  .detail-wrap{grid-template-columns:1fr;min-height:auto;}
+  .detail-l{min-height:260px;border-right:none;border-bottom:0.5px solid var(--border);}
+  .detail-r{padding:24px 20px;}
+  .detail-name{font-size:22px;}
+  .detail-price{font-size:17px;}
+  .detail-cta{width:100%;text-align:center;}
+
+  .proyectos-header{padding:24px 20px 0;}
+  .proy-grid{grid-template-columns:1fr;}
+
+  .sobre{grid-template-columns:1fr;min-height:auto;}
+  .sobre-l{padding:32px 20px;border-right:none;border-bottom:0.5px solid var(--border);}
+  .sobre-r{padding:32px 20px;}
+  .s-bigname .logo-bold,.s-bigname .logo-italic{font-size:32px;}
+
+  .contacto{padding:36px 20px;}
+  .c-bigname .logo-bold,.c-bigname .logo-italic{font-size:36px;}
+  .c-rows{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo"><span class="logo-bold">puli</span><span class="logo-italic">lopez.</span></span>
+  <ul class="nav-links">
+    <li><a class="on" id="nl-home" onclick="go('home')">inicio</a></li>
+    <li><a id="nl-obra" onclick="go('obra')">obra</a></li>
+    <li><a id="nl-proyectos" onclick="go('proyectos')">proyectos</a></li>
+    <li><a id="nl-sobre" onclick="go('sobre')">sobre mi</a></li>
+    <li><a id="nl-contacto" onclick="go('contacto')">contacto</a></li>
+  </ul>
+  <div class="nav-burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="mobile-menu">
+  <a id="mnl-home" onclick="go('home');closeMenu()">inicio</a>
+  <a id="mnl-obra" onclick="go('obra');closeMenu()">obra</a>
+  <a id="mnl-proyectos" onclick="go('proyectos');closeMenu()">proyectos</a>
+  <a id="mnl-sobre" onclick="go('sobre');closeMenu()">sobre mi</a>
+  <a id="mnl-contacto" onclick="go('contacto');closeMenu()">contacto</a>
+</div>
+
+<!-- HOME -->
+<div class="sec on" id="s-home">
+  <div class="home">
+    <div class="home-l">
+      <div class="home-l-bg"><div class="img-ph"><span>+</span><span>imagen</span></div></div>
+      <div class="home-l-foot">buenos aires, ar</div>
+    </div>
+    <div class="home-r">
+      <div class="hero-name"><span class="logo-bold">puli</span><span class="logo-italic">lopez.</span></div>
+      <div class="home-r-bottom">
+        <div class="hcol-row" onclick="go('obra');openDisc('joyeria')">
+          <span class="hcol-n">01</span><span class="hcol-name">joyeria</span><span class="hcol-arrow">→</span>
+        </div>
+        <div class="hcol-row" onclick="go('obra');openDisc('vidrio')">
+          <span class="hcol-n">02</span><span class="hcol-name">vidrio</span><span class="hcol-arrow">→</span>
+        </div>
+        <div class="hcol-row" onclick="go('obra');openDisc('pintura')">
+          <span class="hcol-n">03</span><span class="hcol-name">pintura</span><span class="hcol-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OBRA -->
+<div class="sec" id="s-obra">
+  <div class="obra-filter-bar">
+    <span class="ofb-tab on" id="ofb-all" onclick="setFilter('all','all');setMobileTab('all')">todas</span>
+    <span class="ofb-tab" id="ofb-joyeria" onclick="setFilter('joyeria','all');setMobileTab('joyeria')">joyeria</span>
+    <span class="ofb-tab" id="ofb-vidrio" onclick="setFilter('vidrio','all');setMobileTab('vidrio')">vidrio</span>
+    <span class="ofb-tab" id="ofb-pintura" onclick="setFilter('pintura','all');setMobileTab('pintura')">pintura</span>
+  </div>
+  <div class="obra-wrap">
+    <div class="obra-sidebar">
+      <div>
+        <div class="os-header">
+          <div class="os-logo"><span class="logo-bold">puli</span><span class="logo-italic">lopez.</span></div>
+          <div class="os-sub">portfolio</div>
+        </div>
+        <div class="disc-group">
+          <div class="disc-header" id="dh-joyeria" onclick="toggleDisc('joyeria')">
+            <span class="disc-label">joyeria</span><span class="disc-arrow">›</span>
+          </div>
+          <div class="disc-body" id="db-joyeria">
+            <span class="disc-all" id="da-joyeria" onclick="setFilter('joyeria','all')">todas</span>
+            <div class="col-link" id="cl-joyeria-serie01" onclick="setFilter('joyeria','serie01')"><span>serie 01</span><span class="col-link-count">3</span></div>
+            <div class="col-link last-col-link" id="cl-joyeria-serie02" onclick="setFilter('joyeria','serie02')"><span>serie 02</span><span class="col-link-count">2</span></div>
+          </div>
+        </div>
+        <div class="disc-group">
+          <div class="disc-header" id="dh-vidrio" onclick="toggleDisc('vidrio')">
+            <span class="disc-label">vidrio</span><span class="disc-arrow">›</span>
+          </div>
+          <div class="disc-body" id="db-vidrio">
+            <span class="disc-all" id="da-vidrio" onclick="setFilter('vidrio','all')">todas</span>
+            <div class="col-link" id="cl-vidrio-flamework" onclick="setFilter('vidrio','flamework')"><span>flamework</span><span class="col-link-count">3</span></div>
+            <div class="col-link last-col-link" id="cl-vidrio-objetos" onclick="setFilter('vidrio','objetos')"><span>objetos</span><span class="col-link-count">2</span></div>
+          </div>
+        </div>
+        <div class="disc-group">
+          <div class="disc-header" id="dh-pintura" onclick="toggleDisc('pintura')">
+            <span class="disc-label">pintura</span><span class="disc-arrow">›</span>
+          </div>
+          <div class="disc-body" id="db-pintura">
+            <span class="disc-all" id="da-pintura" onclick="setFilter('pintura','all')">todas</span>
+            <div class="col-link" id="cl-pintura-acrilico" onclick="setFilter('pintura','acrilico')"><span>acrilico</span><span class="col-link-count">3</span></div>
+            <div class="col-link last-col-link" id="cl-pintura-collage" onclick="setFilter('pintura','collage')"><span>collage</span><span class="col-link-count">2</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="os-foot">bue · ar<br>2023—2025</div>
+    </div>
+    <div class="obra-main">
+      <div class="obra-main-head">
+        <span class="omh-title" id="omh-title">obra</span>
+        <span class="omh-count" id="omh-count">15 piezas</span>
+      </div>
+      <div id="obra-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="sec" id="s-detail">
+  <div class="detail-wrap">
+    <div class="detail-l">
+      <span class="detail-back" onclick="go('obra')">← volver</span>
+      <div class="detail-img-ph"><span id="det-glyph">○</span></div>
+    </div>
+    <div class="detail-r">
+      <div class="detail-disc" id="det-disc"></div>
+      <div class="detail-name" id="det-name"></div>
+      <div class="detail-price" id="det-price"></div>
+      <div class="detail-desc" id="det-desc"></div>
+      <div class="detail-rows">
+        <div class="dr"><span class="dk">material</span><span class="dv" id="det-mat"></span></div>
+        <div class="dr"><span class="dk">año</span><span class="dv" id="det-yr"></span></div>
+        <div class="dr"><span class="dk">formato</span><span class="dv" id="det-fmt"></span></div>
+        <div class="dr"><span class="dk">dimensiones</span><span class="dv" id="det-dim"></span></div>
+        <div class="dr"><span class="dk">estado</span><span class="dv" id="det-status"></span></div>
+      </div>
+      <button class="detail-cta">consultar por esta pieza →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROYECTOS -->
+<div class="sec" id="s-proyectos">
+  <div class="proyectos-header">
+    <div class="proy-h">proyectos</div>
+    <div class="proy-sub">series y colecciones desarrolladas</div>
+  </div>
+  <div class="proy-grid" id="proy-grid"></div>
+</div>
+
+<!-- SOBRE -->
+<div class="sec" id="s-sobre">
+  <div class="sobre">
+    <div class="sobre-l">
+      <div class="s-eyebrow">sobre mi</div>
+      <div class="s-bigname"><span class="logo-bold">puli</span><span class="logo-italic">lopez.</span></div>
+      <p class="s-p">trabajo con materiales, formas y gestos. mi obra cruza la joyeria, el vidrio y la pintura.</p>
+      <p class="s-p">me interesa la tension entre el objeto cotidiano y el objeto cargado. la escala, la textura, el peso.</p>
+      <p class="s-p">series limitadas y piezas unicas. encargos por consulta.</p>
+    </div>
+    <div class="sobre-r">
+      <div class="s-eyebrow">ficha</div>
+      <div style="margin-top:12px;">
+        <div class="s-row"><span class="s-k">disciplinas</span><span class="s-v">joyeria · vidrio · pintura</span></div>
+        <div class="s-row"><span class="s-k">tecnicas</span><span class="s-v">flamework · acrilico · mixta</span></div>
+        <div class="s-row"><span class="s-k">formato</span><span class="s-v">unicas · series</span></div>
+        <div class="s-row"><span class="s-k">periodo</span><span class="s-v">2023 — 2025</span></div>
+        <div class="s-row"><span class="s-k">ubicacion</span><span class="s-v">buenos aires, ar</span></div>
+        <div class="s-row"><span class="s-k">encargos</span><span class="s-v">abiertos</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="sec" id="s-contacto">
+  <div class="contacto">
+    <div class="c-bigname"><span class="logo-bold">puli</span><span class="logo-italic">lopez.</span></div>
+    <div class="c-rows">
+      <div class="c-row"><span class="c-lbl">instagram</span><span class="c-val">@pulilopez</span><span class="c-arr">→</span></div>
+      <div class="c-row"><span class="c-lbl">whatsapp</span><span class="c-val">escribir directo</span><span class="c-arr">→</span></div>
+      <div class="c-row"><span class="c-lbl">email</span><span class="c-val">hola@pulilopez.com</span><span class="c-arr">→</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const pieces=[
+  {col:'joyeria',sub:'serie01',name:'anillo s.01',mat:'metal y borosilicato',yr:'2025',fmt:'pieza unica',dim:'2 x 2 cm',price:'USD 120',status:'disponible',desc:'anillo construido con metal trabajado a mano y borosilicato transparente. cada pieza es unica.'},
+  {col:'joyeria',sub:'serie01',name:'collar llama',mat:'flamework · vidrio',yr:'2025',fmt:'pieza unica',dim:'45 cm cadena',price:'USD 180',status:'disponible',desc:'pieza central en borosilicato trabajada a la llama. cadena de plata 925.'},
+  {col:'joyeria',sub:'serie01',name:'pendientes 03',mat:'metal oxidado',yr:'2024',fmt:'serie · 3 unidades',dim:'3 x 1 cm',price:'USD 90',status:'agotado',desc:'par de pendientes en metal oxidado con acabado mate.'},
+  {col:'joyeria',sub:'serie02',name:'pulsera void',mat:'vidrio y hilo',yr:'2024',fmt:'pieza unica',dim:'18 cm',price:'USD 95',status:'disponible',desc:'estructura de vidrio borosilicato suspendida en hilo de seda natural.'},
+  {col:'joyeria',sub:'serie02',name:'broche II',mat:'metal y pigmento',yr:'2023',fmt:'serie · 2 unidades',dim:'4 x 3 cm',price:'USD 75',status:'disponible',desc:'broche de metal con aplicacion de pigmento mineral.'},
+  {col:'vidrio',sub:'flamework',name:'esfera 01',mat:'borosilicato · flamework',yr:'2025',fmt:'pieza unica',dim:'6 cm diametro',price:'USD 200',status:'disponible',desc:'esfera maciza trabajada a la llama con inclusion de burbujas intencionales.'},
+  {col:'vidrio',sub:'flamework',name:'colgante fuego',mat:'borosilicato · serie 01',yr:'2025',fmt:'serie · 5 unidades',dim:'3 x 2 cm',price:'USD 140',status:'disponible',desc:'colgante en borosilicato con degradé interno generado por el calor.'},
+  {col:'vidrio',sub:'flamework',name:'varilla exp.',mat:'exploracion material',yr:'2023',fmt:'experimental',dim:'variable',price:'no disponible',status:'archivo',desc:'pieza experimental de proceso. no esta a la venta.'},
+  {col:'vidrio',sub:'objetos',name:'objeto mesa',mat:'vidrio soplado',yr:'2024',fmt:'pieza unica',dim:'12 x 8 cm',price:'USD 320',status:'disponible',desc:'objeto de mesa en vidrio soplado. forma organica sin molde.'},
+  {col:'vidrio',sub:'objetos',name:'vasija negra',mat:'borosilicato ennegrecido',yr:'2024',fmt:'pieza unica',dim:'15 x 10 cm',price:'USD 280',status:'disponible',desc:'vasija en borosilicato con pigmento negro de manganeso.'},
+  {col:'pintura',sub:'acrilico',name:'sin titulo 01',mat:'acrilico sobre tela',yr:'2025',fmt:'pieza unica',dim:'60 x 80 cm',price:'USD 450',status:'disponible',desc:'primera pieza de la serie gestual 2025.'},
+  {col:'pintura',sub:'acrilico',name:'gestual 03',mat:'acrilico sobre tela',yr:'2024',fmt:'pieza unica',dim:'100 x 70 cm',price:'USD 600',status:'disponible',desc:'la pieza mas grande de la serie gestual. varias capas y raspado.'},
+  {col:'pintura',sub:'acrilico',name:'plano inedito',mat:'mixta sobre papel',yr:'2023',fmt:'pieza unica',dim:'50 x 70 cm',price:'USD 290',status:'disponible',desc:'primera exploracion en papel con tecnica mixta.'},
+  {col:'pintura',sub:'collage',name:'collage I',mat:'tecnica mixta sobre tela',yr:'2025',fmt:'pieza unica',dim:'40 x 50 cm',price:'USD 380',status:'disponible',desc:'collage con telas, papeles y pintura acrilica.'},
+  {col:'pintura',sub:'collage',name:'textil 02',mat:'collage textil',yr:'2024',fmt:'serie · 2 unidades',dim:'30 x 40 cm',price:'USD 260',status:'disponible',desc:'composicion textil sobre bastidor con telas de distintas transparencias.'},
+];
+const proyectos=[
+  {cat:'joyeria',name:'serie 01',year:'2025',desc:'primera serie en metal y borosilicato. exploran el cruce entre joyeria y flamework.',glyph:'○'},
+  {cat:'joyeria',name:'serie 02',year:'2024',desc:'segunda iteracion. incorpora hilo de seda y nuevas formas.',glyph:'○'},
+  {cat:'vidrio',name:'flamework',year:'2025',desc:'exploracion en borosilicato a la llama. colgantes, esferas y piezas de proceso.',glyph:'◇'},
+  {cat:'vidrio',name:'objetos',year:'2024',desc:'objetos de mesa en vidrio soplado. formas organicas sin molde.',glyph:'◇'},
+  {cat:'pintura',name:'gestual 2024-25',year:'2024',desc:'serie de pinturas gestuales en acrilico. el proceso es parte del resultado.',glyph:'□'},
+  {cat:'pintura',name:'collage textil',year:'2024',desc:'incorporacion de materiales textiles a la pintura.',glyph:'□'},
+];
+const glyphs={joyeria:'○',vidrio:'◇',pintura:'□'};
+let activeCol='all',activeSub='all';
+
+function render(){
+  let list=pieces;
+  if(activeCol!=='all') list=list.filter(p=>p.col===activeCol);
+  if(activeSub!=='all') list=list.filter(p=>p.sub===activeSub);
+  const titleMap={all:'obra',joyeria:'joyeria',vidrio:'vidrio',pintura:'pintura',serie01:'serie 01',serie02:'serie 02',flamework:'flamework',objetos:'objetos',acrilico:'acrilico',collage:'collage'};
+  const key=activeSub!=='all'?activeSub:activeCol;
+  document.getElementById('omh-title').textContent=titleMap[key]||'obra';
+  document.getElementById('omh-count').textContent=list.length+' piezas';
+  document.getElementById('obra-content').innerHTML=
+    '<div class="obra-grid">'+
+    list.map((p,i)=>`
+      <div class="piece-card" onclick="openDetail(${i})">
+        <div class="pc-img">
+          <span class="pc-glyph">${glyphs[p.col]}</span>
+          <span class="pc-col-tag">${p.col}</span>
+        </div>
+        <div class="pc-info">
+          <div class="pc-name">${p.name}</div>
+          <div class="pc-mat">${p.mat}</div>
+          <div class="pc-yr">${p.yr}</div>
+        </div>
+      </div>`).join('')+'</div>';
+}
+
+function renderProyectos(){
+  document.getElementById('proy-grid').innerHTML=
+    proyectos.map(p=>`
+      <div class="proy-card">
+        <div class="proy-img">
+          <span class="proy-glyph">${p.glyph}</span>
+          <span class="proy-year-tag">${p.year}</span>
+        </div>
+        <div class="proy-info">
+          <div class="proy-cat">${p.cat}</div>
+          <div class="proy-name">${p.name}</div>
+          <div class="proy-desc">${p.desc}</div>
+        </div>
+      </div>`).join('');
+}
+
+function openDetail(i){
+  let list=pieces;
+  if(activeCol!=='all') list=list.filter(p=>p.col===activeCol);
+  if(activeSub!=='all') list=list.filter(p=>p.sub===activeSub);
+  const p=list[i];
+  document.getElementById('det-glyph').textContent=glyphs[p.col];
+  document.getElementById('det-disc').textContent=p.col+' · '+p.sub;
+  document.getElementById('det-name').textContent=p.name;
+  document.getElementById('det-price').textContent=p.price;
+  document.getElementById('det-desc').textContent=p.desc;
+  document.getElementById('det-mat').textContent=p.mat;
+  document.getElementById('det-yr').textContent=p.yr;
+  document.getElementById('det-fmt').textContent=p.fmt;
+  document.getElementById('det-dim').textContent=p.dim;
+  document.getElementById('det-status').textContent=p.status;
+  go('detail');
+}
+
+function toggleDisc(disc){
+  const hdr=document.getElementById('dh-'+disc);
+  const isOpen=hdr.classList.contains('open');
+  ['joyeria','vidrio','pintura'].forEach(d=>document.getElementById('dh-'+d).classList.remove('open'));
+  if(!isOpen) hdr.classList.add('open');
+}
+
+function openDisc(disc){
+  ['joyeria','vidrio','pintura'].forEach(d=>document.getElementById('dh-'+d).classList.remove('open'));
+  document.getElementById('dh-'+disc).classList.add('open');
+  setFilter(disc,'all');
+}
+
+function setFilter(col,sub){
+  activeCol=col;activeSub=sub;
+  render();
+}
+
+function setMobileTab(tab){
+  ['all','joyeria','vidrio','pintura'].forEach(t=>{
+    const el=document.getElementById('ofb-'+t);
+    if(el) el.classList.toggle('on',t===tab);
+  });
+}
+
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+function go(p){
+  ['home','obra','detail','proyectos','sobre','contacto'].forEach(s=>{
+    document.getElementById('s-'+s).classList.toggle('on',s===p);
+    const nl=document.getElementById('nl-'+s);
+    if(nl) nl.classList.toggle('on',s===p);
+    const mnl=document.getElementById('mnl-'+s);
+    if(mnl) mnl.classList.toggle('on',s===p);
+  });
+  if(p==='obra') render();
+  if(p==='proyectos') renderProyectos();
+}
+render();
+</script>
+</body>
+</html>
